@@ -50,6 +50,13 @@ export async function authenticateMyopsPreview(request, env = process.env, trans
   if (!redirectStatus || !redirectMatches || !cookieValid) {
     console.warn('myops_preview_bootstrap', {
       status: bootstrap.status, redirectStatus, redirectMatches,
+      redirectDestination: (() => {
+        try {
+          const u = new URL(location, bootstrapUrl);
+          const knownPath = ['/sso-api', '/login', '/api/app/redeem', '/api/app/entitlement', '/'].includes(u.pathname);
+          return location ? { origin: u.origin, path: knownPath ? u.pathname : '[redacted]', hasQuery: !!u.search } : null;
+        } catch { return null; }
+      })(),
       cookiePresent: !!cookie, cookieValid,
       protectionReported: bootstrap.headers.get('x-vercel-error') === 'DEPLOYMENT_PROTECTION'
     });
