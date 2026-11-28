@@ -32,13 +32,27 @@ export async function authenticateMyopsPreview(request, env = process.env, trans
   if (!/^[A-Za-z0-9_-]{16,256}$/.test(share)) throw new Error('Invalid MYOPS Preview configuration');
   const bootstrapUrl = new URL(request.url);
   bootstrapUrl.searchParams.set('_vercel_share', share);
-  const bootstrap = await transport(bootstrapUrl.href, {
-    method: 'GET', redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(8000)
-  });
+  let bootstrap;
+  try {
+    bootstrap = await transport(bootstrapUrl.href, {
+      method: 'GET', redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(8000)
+    });
+  } catch (error) {
+    console.warn('myops_preview_bootstrap', { reason: error?.name === 'TimeoutError' ? 'timeout' : 'transport_error' });
+    throw error;
+  }
   const location = bootstrap.headers.get('location');
   const cookie = bootstrap.headers.getSetCookie().find(value => value.startsWith('_vercel_jwt='))?.split(';')[0];
-  if (![302, 303, 307, 308].includes(bootstrap.status) || !location
-    || new URL(location, bootstrapUrl).href !== request.url || !cookie || !/^_vercel_jwt=[A-Za-z0-9._-]+$/.test(cookie)) {
+  let redirectMatches = false;
+  try { redirectMatches = !!location && new URL(location, bootstrapUrl).href === request.url; } catch {}
+  const redirectStatus = [302, 303, 307, 308].includes(bootstrap.status);
+  const cookieValid = !!cookie && /^_vercel_jwt=[A-Za-z0-9._-]+$/.test(cookie);
+  if (!redirectStatus || !redirectMatches || !cookieValid) {
+    console.warn('myops_preview_bootstrap', {
+      status: bootstrap.status, redirectStatus, redirectMatches,
+      cookiePresent: !!cookie, cookieValid,
+      protectionReported: bootstrap.headers.get('x-vercel-error') === 'DEPLOYMENT_PROTECTION'
+    });
     throw new Error('MYOPS Preview authentication rejected');
   }
   return { ...request, headers: { ...request.headers, Cookie: cookie } };
