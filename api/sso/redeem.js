@@ -70,8 +70,11 @@ export default async function handler(req, res) {
   let stage = "signing_failed";
   try {
     const signed = signedRequest(ticket, process.env.MYOPS_APP_PRIVATE_KEY);
-    stage = "broker_transport_failed";
-    const request = await authenticateMyopsPreview(myopsBrokerRequest("/api/app/redeem", signed.headers));
+    stage = "broker_origin_configuration_failed";
+    const brokerRequest = myopsBrokerRequest("/api/app/redeem", signed.headers);
+    stage = "broker_preview_authentication_failed";
+    const request = await authenticateMyopsPreview(brokerRequest);
+    stage = "broker_signed_post_failed";
     const upstream = await fetch(request.url, {
       method: "POST", headers: request.headers, body: JSON.stringify(signed.body),
       redirect: "manual", cache: "no-store",
