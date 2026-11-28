@@ -20,13 +20,17 @@ export function myopsBrokerRequest(path, signedHeaders, env = process.env) {
   }
   const origin = myopsOrigin(env);
   const headers = { ...signedHeaders };
-  if (env.VERCEL_ENV === 'preview' && origin === STAGING && env.MYOPS_CENTRAL_PREVIEW_BYPASS_SECRET) {
+  if (env.VERCEL_ENV === 'preview' && (origin === STAGING || origin === CENTRAL_105) && env.MYOPS_CENTRAL_PREVIEW_BYPASS_SECRET) {
     headers['x-vercel-protection-bypass'] = env.MYOPS_CENTRAL_PREVIEW_BYPASS_SECRET;
   }
   return { url: origin + path, headers, redirect: 'error' };
 }
 
 export async function authenticateMyopsPreview(request, env = process.env, transport = fetch) {
+  // Prefer the existing server-only automation credential for approved Preview origins.
+  if (env.VERCEL_ENV === 'preview' && new URL(request.url).origin === CENTRAL_105
+    && env.MYOPS_CENTRAL_PREVIEW_BYPASS_SECRET
+    && request.headers['x-vercel-protection-bypass'] === env.MYOPS_CENTRAL_PREVIEW_BYPASS_SECRET) return request;
   const share = env.MYOPS_STAGING_SHARE_TOKEN;
   if (env.VERCEL_ENV !== 'preview' || new URL(request.url).origin !== CENTRAL_105 || !share) return request;
   if (!/^[A-Za-z0-9_-]{16,256}$/.test(share)) throw new Error('Invalid MYOPS Preview configuration');
