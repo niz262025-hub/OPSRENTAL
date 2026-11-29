@@ -280,13 +280,27 @@ document.querySelectorAll("dialog").forEach((dialog) => dialog.addEventListener(
   if (event.target === dialog) dialog.close();
 }));
 
+const pendingRentalCreates = new Map();
+
 async function submitRental(resource,body,id) {
  if(!rentalOrganizationId) throw Error("Organization unavailable");
  const params=new URLSearchParams({resource,organization_id:rentalOrganizationId});
  if(id)params.set("id",id);
- const response=await fetch("/api/rental/write?"+params,{method:id?"PATCH":"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+ const payload=JSON.stringify(body);
+ const headers={"content-type":"application/json"};
+ const pendingKey=params.toString();
+ if(!id){
+  const pending=pendingRentalCreates.get(pendingKey);
+  const key=pending?.payload===payload ? pending.key : globalThis.crypto?.randomUUID?.();
+  if(key){
+   pendingRentalCreates.set(pendingKey,{payload,key});
+   headers["Idempotency-Key"]=key;
+  }
+ }
+ const response=await fetch("/api/rental/write?"+params,{method:id?"PATCH":"POST",credentials:"same-origin",headers,body:payload});
  const result=await response.json();
  if(!response.ok)throw Error(result.error||"Save failed");
+ if(!id && pendingRentalCreates.get(pendingKey)?.key===headers["Idempotency-Key"])pendingRentalCreates.delete(pendingKey);
  await loadRemoteData();
  return result.item;
 }
