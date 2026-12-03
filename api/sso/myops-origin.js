@@ -1,5 +1,6 @@
 const PRODUCTION = 'https://www.myops.com.my';
 const STAGING = 'https://southerndotcom-website-git-feat-myop-ca0019-mohd-syaiful-nizam1.vercel.app';
+const SCOPED_LOGOUT_UAT = 'https://southerndotcom-website-git-fix-opsre-10e558-mohd-syaiful-nizam1.vercel.app';
 const CENTRAL_105 = 'https://southerndotcom-website-git-fix-stagi-3dae88-mohd-syaiful-nizam1.vercel.app';
 
 // Preview must never send tickets or session checks to the production broker.
@@ -9,6 +10,7 @@ export function myopsOrigin(env = process.env) {
     if (configured && configured !== PRODUCTION) throw new Error('Invalid production MYOPS origin');
     return PRODUCTION;
   }
+  if (env.VERCEL_ENV === 'preview' && configured === SCOPED_LOGOUT_UAT) return configured;
   if (configured !== STAGING && configured !== CENTRAL_105) throw new Error('Staging MYOPS origin not configured');
   return configured;
 }
@@ -20,7 +22,7 @@ export function myopsBrokerRequest(path, signedHeaders, env = process.env) {
   }
   const origin = myopsOrigin(env);
   const headers = { ...signedHeaders };
-  if (env.VERCEL_ENV === 'preview' && (origin === STAGING || origin === CENTRAL_105) && env.MYOPS_CENTRAL_PREVIEW_BYPASS_SECRET) {
+  if (env.VERCEL_ENV === 'preview' && (origin === STAGING || origin === CENTRAL_105 || origin === SCOPED_LOGOUT_UAT) && env.MYOPS_CENTRAL_PREVIEW_BYPASS_SECRET) {
     headers['x-vercel-protection-bypass'] = env.MYOPS_CENTRAL_PREVIEW_BYPASS_SECRET;
   }
   return { url: origin + path, headers, redirect: 'error' };
@@ -28,7 +30,7 @@ export function myopsBrokerRequest(path, signedHeaders, env = process.env) {
 
 export async function authenticateMyopsPreview(request, env = process.env, transport = fetch) {
   // Prefer the existing server-only automation credential for approved Preview origins.
-  if (env.VERCEL_ENV === 'preview' && new URL(request.url).origin === CENTRAL_105
+  if (env.VERCEL_ENV === 'preview' && [CENTRAL_105, SCOPED_LOGOUT_UAT].includes(new URL(request.url).origin)
     && env.MYOPS_CENTRAL_PREVIEW_BYPASS_SECRET
     && request.headers['x-vercel-protection-bypass'] === env.MYOPS_CENTRAL_PREVIEW_BYPASS_SECRET) return request;
   const share = env.MYOPS_STAGING_SHARE_TOKEN;
