@@ -19,6 +19,10 @@ BEGIN
   RAISE EXCEPTION 'Invalid document metadata' USING ERRCODE='22023';
  END IF;
  t:=public.myops_rental_lock_trial(p_session,p_org);
+ IF (p_property IS NOT NULL AND NOT EXISTS (SELECT 1 FROM public.rental_properties WHERE id=p_property AND organization_id=p_org))
+   OR (p_lease IS NOT NULL AND NOT EXISTS (SELECT 1 FROM public.rental_leases WHERE id=p_lease AND organization_id=p_org)) THEN
+  RAISE EXCEPTION 'Document association denied' USING ERRCODE='42501';
+ END IF;
  request_body:=jsonb_build_object('filename',p_filename,'property_id',p_property,'lease_id',p_lease,'sha256',p_sha256);
  SELECT * INTO op FROM public.myops_rental_trial_operations
  WHERE trial_id=t.id AND app_id='opsrental' AND operation_id=p_operation;

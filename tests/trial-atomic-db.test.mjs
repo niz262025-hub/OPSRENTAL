@@ -52,10 +52,11 @@ test('atomic trial SQL rejects 31st operation, deduplicates and rolls back faile
   assert.equal((await rpc(13,'payments',{lease_id:lease.item.id,amount:5,due_date:'2026-01-02'})).used,3);
   assert.equal((await rpc(14,'tickets',{lease_id:lease.item.id,title:'Synthetic'})).used,4);
   for(let i=15;i<40;i++) assert.equal((await create(i)).used,i-10);
-  const upload=async(finalize=false,digest='a'.repeat(64),operation=40)=>(await db.query(
+  const upload=async(finalize=false,digest='a'.repeat(64),operation=40,property=first.item.id)=>(await db.query(
    'select myops_rental_trial_upload($1,$2,$3,$4,$5,null,$6,$7) as v',
-   [session,org,id(operation),'synthetic.pdf',first.item.id,digest,finalize]
+   [session,org,id(operation),'synthetic.pdf',property,digest,finalize]
   )).rows[0].v;
+  await assert.rejects(upload(false,'a'.repeat(64),39,id(999)),/Document association denied/);
   const reservation=await upload();
   assert.equal(reservation.status,'uploading');
   assert.deepEqual(await upload(),reservation);
