@@ -61,6 +61,7 @@ jobs:
           psql "$DB_URL" -v ON_ERROR_STOP=1 --file "$GITHUB_WORKSPACE/tests/storage-uat/fixture.sql" >/dev/null
           cd "$GITHUB_WORKSPACE"
           node --test tests/storage-uat/real-storage.test.mjs
+          node tests/quota-uat/real-concurrency.mjs
 
   hosted-preview-probe:
     if: >-
