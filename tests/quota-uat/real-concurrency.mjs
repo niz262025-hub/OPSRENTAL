@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { readFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
 
 const exec = promisify(execFile);
@@ -15,7 +14,6 @@ const run = async (url, ...args) => (await exec('psql', [
   url.href, '-X', '-qAt', '-v', 'ON_ERROR_STOP=1', ...args,
 ], { timeout: 20_000 })).stdout.trim();
 const query = (sql) => run(isolated, '-c', sql);
-const file = (path) => run(isolated, '-f', new URL(path, import.meta.url).pathname);
 const rowId = (n) => '00000000-0000-4000-8000-' + String(n).padStart(12, '0');
 const create = (n) => `select pg_backend_pid(), myops_rental_trial_create(
   '${rowId(4)}','${rowId(2)}','${rowId(n)}','properties',
@@ -23,16 +21,15 @@ const create = (n) => `select pg_backend_pid(), myops_rental_trial_create(
 
 await run(original, '-c', 'create database ' + database);
 try {
-  const setup = await readFile(new URL('./fixture.sql', import.meta.url), 'utf8');
-  await query(setup);
-  await run(isolated, '-c', "alter database " + database + " set myops.allow_rental_staging='wengxxiqwtosirealghx'");
-  for (const path of [
+  const setupFiles = [
+    './fixture.sql',
     '../../supabase/proposals/20261121104119_rental_staging_foundation.sql',
     '../../supabase/proposals/rental_trial_atomic.sql',
     '../../supabase/proposals/rental_document_management.sql',
     '../../supabase/proposals/rental_trial_upload.sql',
     '../../supabase/migrations/20261124082735_rental_bound_trial_session.sql',
-  ]) await file(path);
+  ];
+  await run(isolated, ...setupFiles.flatMap((path) => ['-f', new URL(path, import.meta.url).pathname]));
   for (let n = 10; n < 39; n++) await query(create(n));
 
   const firstConnection = new URL(isolated);
