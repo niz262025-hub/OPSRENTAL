@@ -57,7 +57,8 @@ test('atomic trial SQL rejects 31st operation, deduplicates and rolls back faile
    [session,org,id(operation),'synthetic.pdf',property,digest,finalize]
   )).rows[0].v;
   await assert.rejects(upload(false,'a'.repeat(64),39,id(999)),/Document association denied/);
-  const reservation=await upload();
+  const [reservation, sameOperation] = await Promise.all([upload(), upload()]);
+  assert.deepEqual(sameOperation,reservation);
   assert.equal(reservation.status,'uploading');
   assert.deepEqual(await upload(),reservation);
   await assert.rejects(upload(true),/Private storage object missing/);
@@ -80,7 +81,10 @@ test('atomic trial SQL rejects 31st operation, deduplicates and rolls back faile
   const abandoned=await upload(false,'a'.repeat(64),41);
   assert.equal((await create(99)).error,'trial_limit_reached');
   await db.query("update myops_rental_trial_operations set reserved_at=now()-interval '16 minutes' where operation_id=$1",[id(41)]);
-  assert.equal((await create(99)).used,30);
+  const boundary=await Promise.all([create(99),create(98)]);
+  assert.equal(boundary.filter(result=>result.used===30&&!result.error).length,1);
+  assert.equal(boundary.filter(result=>result.error==='trial_limit_reached').length,1);
+  assert.equal(boundary[0].used,30);
   assert.equal((await db.query('select state from rental_documents where id=$1',[abandoned.document_id])).rows.length,0);
   await db.query("insert into storage.objects(bucket_id,name) values ('opsrental-private',$1)",[abandoned.storage_path]);
   await assert.rejects(upload(true,'a'.repeat(64),41),/Operation conflict/);
