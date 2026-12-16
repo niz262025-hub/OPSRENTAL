@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - fix/opsrental-production-readiness-20261118
+      - 'work2a/v78-ci-opsrental-app'
   pull_request:
     types: [opened, synchronize, reopened, labeled]
   workflow_dispatch:
