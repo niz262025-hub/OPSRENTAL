@@ -4,5 +4,10 @@
       "source": "/launch",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "work2a/v78-ci-opsrental-app": false
+    }
+  }
 }
