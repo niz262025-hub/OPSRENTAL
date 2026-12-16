@@ -1,5 +1,5 @@
 import { organizationEntitled, rentalAccessDisabled } from './authorization.js';
-import { parseSession, organizationMatches, boundOrganizationEnabled, checkEntitlement, checkScopedAdmin } from "../sso/session.js";
+import { parseSession, organizationMatches, boundOrganizationEnabled, currentEntitlementMode, trialAdmissionPreviewEnabled, checkScopedAdmin } from "../sso/session.js";
 import { rentalDatabaseUrl } from './db-config.js';
 const tables = Object.freeze({
   properties: "rental_properties", leases: "rental_leases",
@@ -28,7 +28,8 @@ export default async function handler(req,res) {
   const claims = parseSession(req), sid = claims?.sid;
   if (!sid) return res.status(401).json({error:"MYOPS session required"});
   try {
-    if (!(await checkEntitlement(sid, claims.org))) return res.status(403).json({error:"Subscription or session denied"});
+    const mode = await currentEntitlementMode(sid, claims.org);
+    if (!mode || (mode === 'trial' && !trialAdmissionPreviewEnabled())) return res.status(403).json({error:"Subscription or session denied"});
     const sessions = await db("myops_app_sessions", { id:sid, app_id:"opsrental" });
     const session = sessions.find(x=>x.revoked_at === null && x.product_slug === "opsrental");
     if (!session || !UUID.test(session.user_id)) return res.status(403).json({error:"Session denied"});
@@ -40,7 +41,7 @@ export default async function handler(req,res) {
     const manager = member && ["owner","admin","manager"].includes(member.role);
     if (!manager && table === "rental_documents") return res.status(403).json({error:"Not authorized"});
     if (!manager && !member) return res.status(403).json({error:"Not a member"});
-    if (!((await organizationEntitled(db, session.user_id, requestedOrg) || await checkScopedAdmin(sid, requestedOrg)))) return res.status(403).json({error:"Organization entitlement denied"});
+    if (mode !== 'trial' && !((await organizationEntitled(db, session.user_id, requestedOrg) || await checkScopedAdmin(sid, requestedOrg)))) return res.status(403).json({error:"Organization entitlement denied"});
     // Tenant access must be narrowed by an assigned lease, never by membership alone.
     let records = await db(table, {organization_id:requestedOrg});
     if (!manager) {

@@ -1,6 +1,6 @@
 import { trialMutation, trialMutationPreviewEnabled } from './trial.js';
 import { organizationEntitled, rentalAccessDisabled } from './authorization.js';
-import {parseSession,organizationMatches,boundOrganizationEnabled,currentEntitlementMode,checkScopedAdmin} from "../sso/session.js";
+import {parseSession,organizationMatches,boundOrganizationEnabled,currentEntitlementMode,trialAdmissionPreviewEnabled,checkScopedAdmin} from "../sso/session.js";
 import {rentalDatabaseUrl} from './db-config.js';
 const names={properties:"rental_properties",leases:"rental_leases",payments:"rental_payments",tickets:"rental_tickets"};
 const fields={
@@ -33,8 +33,8 @@ export default async function handler(req,res){
  try{
   const mode=await currentEntitlementMode(sid,claims.org);
   if(!mode)return res.status(403).json({error:"Subscription denied"});
-  if(mode==='trial') {
-   if(!trialMutationPreviewEnabled()||req.method!=='POST')return res.status(403).json({error:"Trial access denied"});
+  if(mode==='trial' && !trialAdmissionPreviewEnabled())return res.status(403).json({error:"Trial access denied"});
+  if(mode==='trial' && req.method==='POST') {
    const operation=req.headers['idempotency-key'];
    if(typeof operation!=='string'||!uuid.test(operation))return res.status(400).json({error:"Idempotency key required"});
    const result=await trialMutation('myops_rental_trial_create',{
@@ -50,7 +50,7 @@ export default async function handler(req,res){
   if(boundOrganizationEnabled()&&session.organization_id!==claims.org)return res.status(403).json({error:"Organization denied"});
   const membership=await query("myops_memberships",{user_id:session.user_id,organization_id:org,status:"active"});
   if(!membership.some(m=>["owner","admin","manager"].includes(m.role)))return res.status(403).json({error:"Manager role required"});
-  if(!((await organizationEntitled(query,session.user_id,org) || await checkScopedAdmin(sid,org))))return res.status(403).json({error:"Organization entitlement denied"});
+  if(mode!=='trial' && !((await organizationEntitled(query,session.user_id,org) || await checkScopedAdmin(sid,org))))return res.status(403).json({error:"Organization entitlement denied"});
   if(req.method==="DELETE") {
    if(!membership.some(m=>["owner","admin"].includes(m.role)))return res.status(403).json({error:"Owner or administrator required"});
    const id=req.query?.id;

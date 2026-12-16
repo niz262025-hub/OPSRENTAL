@@ -3,6 +3,14 @@ import { createHmac, timingSafeEqual, createPrivateKey, createHash, randomBytes,
 import { authenticateMyopsPreview, myopsBrokerRequest } from './myops-origin.js';
 const cookieName = "__Host-opsrental-session";
 export function boundOrganizationEnabled() { return process.env.VERCEL_ENV === 'preview' && process.env.MYOPS_RENTAL_ORGANIZATION_BOUND === 'true'; }
+// This is deliberately narrower than the generic trial switch.  It permits a
+// Central-confirmed trial only on the isolated Preview that also enforces an
+// organization-bound session.  It does not create, extend or reset a trial.
+export function trialAdmissionPreviewEnabled() {
+  return process.env.VERCEL_ENV === 'preview'
+    && process.env.MYOPS_RENTAL_TRIAL_MUTATION_UAT === 'true'
+    && boundOrganizationEnabled();
+}
 export function parseSession(req) {
   const value = (req.headers.cookie || "").split(";").map(x => x.trim()).find(x => x.startsWith(cookieName + "="))?.slice(cookieName.length + 1);
   const [body, mac, extra] = (value || "").split(".");
@@ -51,9 +59,8 @@ export async function currentEntitlementMode(sid, organizationId = null) {
   return result.access_mode ?? 'paid';
 }
 export async function checkEntitlement(sid, organizationId = null) {
-  // General access remains closed to trial sessions while isolated mutations are tested.
   const mode = await currentEntitlementMode(sid, organizationId);
-  return mode !== null && mode !== 'trial';
+  return mode !== null && (mode !== 'trial' || trialAdmissionPreviewEnabled());
 }
 export async function checkScopedAdmin(sid, organizationId) {
   const result = await entitlementResponse(sid, organizationId);
@@ -80,7 +87,9 @@ export default async function handler(req,res) {
     if (!(await checkEntitlement(sid, session.org))) return res.status(403).json({ authenticated:false });
     if (activity) {
       const touched = await entitlementResponse(sid, boundOrganizationEnabled() ? session.org : undefined, true);
-      if (touched?.entitled !== true || touched.session_active !== true || touched.access_mode === 'trial' || (boundOrganizationEnabled() && touched.organization_id !== session.org)) {
+      if (touched?.entitled !== true || touched.session_active !== true
+        || (touched.access_mode === 'trial' && !trialAdmissionPreviewEnabled())
+        || (boundOrganizationEnabled() && touched.organization_id !== session.org)) {
         return res.status(403).json({ authenticated:false });
       }
     }

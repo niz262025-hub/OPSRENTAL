@@ -1,6 +1,6 @@
 import { trialMutation, trialMutationPreviewEnabled } from './trial.js';
 import { organizationEntitled, rentalAccessDisabled } from './authorization.js';
-import { parseSession, organizationMatches, boundOrganizationEnabled, currentEntitlementMode, checkScopedAdmin } from '../sso/session.js';
+import { parseSession, organizationMatches, boundOrganizationEnabled, currentEntitlementMode, trialAdmissionPreviewEnabled, checkScopedAdmin } from '../sso/session.js';
 import { rentalDatabaseUrl } from './db-config.js';
 import {createHash,createHmac,timingSafeEqual} from 'node:crypto';
 
@@ -61,7 +61,12 @@ export default async function handler(req,res){
  try{
   const mode=await currentEntitlementMode(sid,claims.org);
   const action=req.query?.action||'list';
-  if(!mode || (mode==='trial' && (!trialMutationPreviewEnabled() || req.method!=='POST' || action!=='upload'))) {
+  // Reads, view/download and deletion do not consume a trial operation. They
+  // remain behind the existing organization, session and manager/owner checks.
+  const permittedTrialOperation = mode==='trial' && trialAdmissionPreviewEnabled()
+    && (req.method==='GET' || (req.method==='POST' && action==='upload')
+      || (req.method==='DELETE' && action==='delete'));
+  if(!mode || (mode==='trial' && !permittedTrialOperation)) {
    return deny(res,403,'Session entitlement denied');
   }
   const sessions=await rows('myops_app_sessions',{id:sid,app_id:'opsrental'});
