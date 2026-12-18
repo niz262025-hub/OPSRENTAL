@@ -75,6 +75,7 @@ test('isolated trial upload retries an uncertain immutable write and finalizes o
  const old={...process.env}, original=globalThis.fetch, {privateKey}=generateKeyPairSync('ed25519');
  Object.assign(process.env,{
   VERCEL_ENV:'preview',
+  MYOPS_RENTAL_ORGANIZATION_BOUND:'true',
   MYOPS_API_ORIGIN:'https://southerndotcom-website-git-feat-myop-ca0019-mohd-syaiful-nizam1.vercel.app',
   MYOPS_RENTAL_SUPABASE_URL:'https://wengxxiqwtosirealghx.supabase.co',
   MYOPS_RENTAL_SERVICE_ROLE_KEY:'synthetic',
@@ -82,7 +83,7 @@ test('isolated trial upload retries an uncertain immutable write and finalizes o
   MYOPS_APP_PRIVATE_KEY:privateKey.export({type:'pkcs8',format:'pem'}).toString()
  });
  delete process.env.MYOPS_RENTAL_TRIAL_MUTATION_UAT;
- const body=Buffer.from(JSON.stringify({sid,exp:Date.now()+60000})).toString('base64url');
+ const body=Buffer.from(JSON.stringify({sid,org,exp:Date.now()+60000})).toString('base64url');
  const mac=createHmac('sha256',process.env.MYOPS_RENTAL_SESSION_SECRET).update(body).digest('base64url');
  const documentId='00000000-0000-4000-8000-000000000005';
  const headers={cookie:`__Host-opsrental-session=${body}.${mac}`,origin:'https://rental.example',host:'rental.example','idempotency-key':documentId};
@@ -91,8 +92,8 @@ test('isolated trial upload retries an uncertain immutable write and finalizes o
  let stored=null, readsUnavailable=true, completed=false, writes=0, finalized=0;
  globalThis.fetch=async (url,opts={})=>{
   const p=new URL(url).pathname;
-  if(p==='/api/app/entitlement')return Response.json({entitled:true,session_active:true,access_mode:'trial'});
-  if(p.endsWith('/myops_app_sessions'))return Response.json([{user_id:user,revoked_at:null,product_slug:'opsrental'}]);
+  if(p==='/api/app/entitlement')return Response.json({entitled:true,session_active:true,access_mode:'trial',organization_id:org});
+  if(p.endsWith('/myops_app_sessions'))return Response.json([{user_id:user,organization_id:org,revoked_at:null,product_slug:'opsrental'}]);
   if(p.endsWith('/myops_memberships'))return Response.json([{role:'owner'}]);
   if(p.endsWith('/rental_properties'))return Response.json([{id:prop}]);
   if(p.endsWith('/bucket/opsrental-private'))return Response.json({id:'opsrental-private',public:false});

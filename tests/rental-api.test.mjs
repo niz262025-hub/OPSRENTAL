@@ -38,6 +38,7 @@ test("trial creates use only the transactional RPC on the isolated Preview",asyn
  const {privateKey}=generateKeyPairSync('ed25519');
  Object.assign(process.env,{
   VERCEL_ENV:'preview',
+  MYOPS_RENTAL_ORGANIZATION_BOUND:'true',
   MYOPS_API_ORIGIN:'https://southerndotcom-website-git-feat-myop-ca0019-mohd-syaiful-nizam1.vercel.app',
   MYOPS_RENTAL_SUPABASE_URL:'https://wengxxiqwtosirealghx.supabase.co',
   MYOPS_RENTAL_SERVICE_ROLE_KEY:'synthetic',
@@ -45,28 +46,28 @@ test("trial creates use only the transactional RPC on the isolated Preview",asyn
   MYOPS_APP_PRIVATE_KEY:privateKey.export({type:'pkcs8',format:'pem'}).toString()
  });
  delete process.env.MYOPS_RENTAL_TRIAL_MUTATION_UAT;
- const body=Buffer.from(JSON.stringify({sid,exp:Date.now()+60000})).toString('base64url');
- const mac=createHmac('sha256',process.env.MYOPS_RENTAL_SESSION_SECRET).update(body).digest('base64url');
  const org='00000000-0000-4000-8000-000000000001',operation='00000000-0000-4000-8000-000000000002';
+ const body=Buffer.from(JSON.stringify({sid,org,exp:Date.now()+60000})).toString('base64url');
+ const mac=createHmac('sha256',process.env.MYOPS_RENTAL_SESSION_SECRET).update(body).digest('base64url');
  const headers={cookie:`__Host-opsrental-session=${body}.${mac}`,origin:'https://rental.example',host:'rental.example'};
  let calls=0, result={item:{id:operation}};
  globalThis.fetch=async(url,opts)=>{
   const path=new URL(url).pathname;
-  if(path==='/api/app/entitlement')return Response.json({entitled:true,session_active:true,access_mode:'trial'});
+  if(path==='/api/app/entitlement')return Response.json({entitled:true,session_active:true,access_mode:'trial',organization_id:org});
   assert.equal(path,'/rest/v1/rpc/myops_rental_trial_create');
   assert.deepEqual(JSON.parse(opts.body),{p_session:sid,p_org:org,p_operation:operation,p_kind:'properties',p_input:{name:'Synthetic'}});
   calls++;
   return Response.json(result);
  };
- async function request(method='POST'){
+ async function request(method='POST',organization_id=org){
   const res=response();
-  await write({method,headers,query:{resource:'properties',organization_id:org},body:{name:'Synthetic'}},res);
+  await write({method,headers,query:{resource:'properties',organization_id},body:{name:'Synthetic'}},res);
   return res.statusCode;
  }
  try{
   assert.equal(await request(),403);
   process.env.MYOPS_RENTAL_TRIAL_MUTATION_UAT='true';
-  assert.equal(await request('PATCH'),403);
+  assert.equal(await request('PATCH','00000000-0000-4000-8000-000000000009'),403);
   assert.equal(await request(),400);
   headers['idempotency-key']=operation;
   assert.equal(await request(),201);
