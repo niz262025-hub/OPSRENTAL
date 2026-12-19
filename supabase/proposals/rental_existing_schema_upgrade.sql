@@ -26,6 +26,13 @@ begin
       and data_type = 'numeric' and numeric_precision = 12 and numeric_scale = 2) <> 2 then
     raise exception 'Expected existing Rental monetary precision numeric(12,2)';
   end if;
+  if exists (select from information_schema.columns where table_schema = 'public'
+      and table_name = 'rental_documents' and column_name = 'property_id' and data_type <> 'uuid')
+    or exists (select from information_schema.columns where table_schema = 'public'
+      and table_name = 'rental_documents' and column_name = 'state'
+      and (data_type <> 'text' or is_nullable <> 'NO')) then
+    raise exception 'Unexpected partial Rental document schema; review required';
+  end if;
 end
 $$;
 
@@ -41,17 +48,17 @@ begin
   if not exists (select from pg_constraint where conrelid = 'public.rental_documents'::regclass
       and conname = 'rental_documents_property_org_fk') then
     alter table public.rental_documents add constraint rental_documents_property_org_fk
-      foreign key (property_id, organization_id) references public.rental_properties(id, organization_id);
+      foreign key (property_id, organization_id) references public.rental_properties(id, organization_id) not valid;
   end if;
   if not exists (select from pg_constraint where conrelid = 'public.rental_documents'::regclass
       and conname = 'rental_documents_one_association') then
     alter table public.rental_documents add constraint rental_documents_one_association
-      check ((lease_id is null) <> (property_id is null));
+      check ((lease_id is null) <> (property_id is null)) not valid;
   end if;
   if not exists (select from pg_constraint where conrelid = 'public.rental_documents'::regclass
       and conname = 'rental_documents_state_check') then
     alter table public.rental_documents add constraint rental_documents_state_check
-      check (state in ('pending', 'ready', 'deleting'));
+      check (state in ('pending', 'ready', 'deleting')) not valid;
   end if;
 end
 $$;

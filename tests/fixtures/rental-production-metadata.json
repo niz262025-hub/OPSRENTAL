@@ -1,0 +1,1234 @@
+{
+  "columns": [
+    {
+      "table_name": "rental_documents",
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "table_name": "rental_documents",
+      "column_name": "organization_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_documents",
+      "column_name": "lease_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_documents",
+      "column_name": "uploaded_by",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_documents",
+      "column_name": "filename",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_documents",
+      "column_name": "storage_path",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_documents",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "rental_leases",
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "table_name": "rental_leases",
+      "column_name": "organization_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_leases",
+      "column_name": "property_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_leases",
+      "column_name": "tenant_user_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_leases",
+      "column_name": "monthly_rent",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_leases",
+      "column_name": "currency",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": "'MYR'::text"
+    },
+    {
+      "table_name": "rental_leases",
+      "column_name": "start_date",
+      "data_type": "date",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_leases",
+      "column_name": "end_date",
+      "data_type": "date",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_leases",
+      "column_name": "status",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": "'active'::text"
+    },
+    {
+      "table_name": "rental_leases",
+      "column_name": "parking_spaces",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "rental_leases",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "rental_payments",
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "table_name": "rental_payments",
+      "column_name": "organization_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_payments",
+      "column_name": "lease_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_payments",
+      "column_name": "amount",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_payments",
+      "column_name": "due_date",
+      "data_type": "date",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_payments",
+      "column_name": "paid_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_payments",
+      "column_name": "status",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": "'pending'::text"
+    },
+    {
+      "table_name": "rental_payments",
+      "column_name": "reference",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_payments",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "rental_properties",
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "table_name": "rental_properties",
+      "column_name": "organization_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_properties",
+      "column_name": "name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_properties",
+      "column_name": "address",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_properties",
+      "column_name": "unit_label",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_properties",
+      "column_name": "parking_spaces",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "rental_properties",
+      "column_name": "created_by",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_properties",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "rental_tickets",
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "table_name": "rental_tickets",
+      "column_name": "organization_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_tickets",
+      "column_name": "lease_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_tickets",
+      "column_name": "created_by",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_tickets",
+      "column_name": "title",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_tickets",
+      "column_name": "description",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "rental_tickets",
+      "column_name": "status",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": "'open'::text"
+    },
+    {
+      "table_name": "rental_tickets",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    }
+  ],
+  "constraints": [
+    {
+      "relname": "rental_documents",
+      "conname": "rental_documents_lease_id_organization_id_fkey",
+      "definition": "FOREIGN KEY (lease_id, organization_id) REFERENCES rental_leases(id, organization_id)",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_documents",
+      "conname": "rental_documents_path_nonempty",
+      "definition": "CHECK ((length(TRIM(BOTH FROM storage_path)) > 0))",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_documents",
+      "conname": "rental_documents_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_documents",
+      "conname": "rental_documents_uploaded_by_fkey",
+      "definition": "FOREIGN KEY (uploaded_by) REFERENCES auth.users(id)",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_leases",
+      "conname": "rental_leases_check",
+      "definition": "CHECK (((end_date IS NULL) OR (end_date >= start_date)))",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_leases",
+      "conname": "rental_leases_currency_valid",
+      "definition": "CHECK ((currency ~ '^[A-Z]{3}$'::text))",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_leases",
+      "conname": "rental_leases_id_organization_id_key",
+      "definition": "UNIQUE (id, organization_id)",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_leases",
+      "conname": "rental_leases_monthly_rent_check",
+      "definition": "CHECK ((monthly_rent >= (0)::numeric))",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_leases",
+      "conname": "rental_leases_parking_spaces_check",
+      "definition": "CHECK ((parking_spaces >= 0))",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_leases",
+      "conname": "rental_leases_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_leases",
+      "conname": "rental_leases_property_id_organization_id_fkey",
+      "definition": "FOREIGN KEY (property_id, organization_id) REFERENCES rental_properties(id, organization_id)",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_leases",
+      "conname": "rental_leases_status_check",
+      "definition": "CHECK ((status = ANY (ARRAY['draft'::text, 'active'::text, 'ended'::text])))",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_leases",
+      "conname": "rental_leases_tenant_user_id_fkey",
+      "definition": "FOREIGN KEY (tenant_user_id) REFERENCES auth.users(id)",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_payments",
+      "conname": "rental_payments_amount_check",
+      "definition": "CHECK ((amount > (0)::numeric))",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_payments",
+      "conname": "rental_payments_lease_id_organization_id_fkey",
+      "definition": "FOREIGN KEY (lease_id, organization_id) REFERENCES rental_leases(id, organization_id)",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_payments",
+      "conname": "rental_payments_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_payments",
+      "conname": "rental_payments_status_check",
+      "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'paid'::text, 'overdue'::text])))",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_properties",
+      "conname": "rental_properties_created_by_fkey",
+      "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id)",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_properties",
+      "conname": "rental_properties_id_organization_id_key",
+      "definition": "UNIQUE (id, organization_id)",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_properties",
+      "conname": "rental_properties_name_nonempty",
+      "definition": "CHECK ((length(TRIM(BOTH FROM name)) > 0))",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_properties",
+      "conname": "rental_properties_organization_id_fkey",
+      "definition": "FOREIGN KEY (organization_id) REFERENCES myops_organizations(id)",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_properties",
+      "conname": "rental_properties_parking_spaces_check",
+      "definition": "CHECK ((parking_spaces >= 0))",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_properties",
+      "conname": "rental_properties_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_tickets",
+      "conname": "rental_tickets_created_by_fkey",
+      "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id)",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_tickets",
+      "conname": "rental_tickets_lease_id_organization_id_fkey",
+      "definition": "FOREIGN KEY (lease_id, organization_id) REFERENCES rental_leases(id, organization_id)",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_tickets",
+      "conname": "rental_tickets_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_tickets",
+      "conname": "rental_tickets_status_check",
+      "definition": "CHECK ((status = ANY (ARRAY['open'::text, 'in_progress'::text, 'resolved'::text, 'closed'::text])))",
+      "convalidated": true
+    },
+    {
+      "relname": "rental_tickets",
+      "conname": "rental_tickets_title_nonempty",
+      "definition": "CHECK ((length(TRIM(BOTH FROM title)) > 0))",
+      "convalidated": true
+    }
+  ],
+  "policies": [
+    {
+      "tablename": "rental_documents",
+      "policyname": "rental_documents_insert",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "((uploaded_by = ( SELECT auth.uid() AS uid)) AND (EXISTS ( SELECT 1\n   FROM myops_memberships m\n  WHERE ((m.organization_id = rental_documents.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'active'::text) AND (m.role = ANY (ARRAY['owner'::text, 'admin'::text, 'manager'::text]))))))"
+    },
+    {
+      "tablename": "rental_documents",
+      "policyname": "rental_documents_select",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "((EXISTS ( SELECT 1\n   FROM myops_memberships m\n  WHERE ((m.organization_id = rental_documents.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'active'::text) AND (m.role = ANY (ARRAY['owner'::text, 'admin'::text, 'manager'::text]))))) OR (EXISTS ( SELECT 1\n   FROM rental_leases l\n  WHERE ((l.id = rental_documents.lease_id) AND (l.tenant_user_id = ( SELECT auth.uid() AS uid))))))",
+      "with_check": null
+    },
+    {
+      "tablename": "rental_leases",
+      "policyname": "rental_leases_insert",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(EXISTS ( SELECT 1\n   FROM myops_memberships m\n  WHERE ((m.organization_id = rental_leases.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'active'::text) AND (m.role = ANY (ARRAY['owner'::text, 'admin'::text, 'manager'::text])))))"
+    },
+    {
+      "tablename": "rental_leases",
+      "policyname": "rental_leases_select",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "((tenant_user_id = ( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1\n   FROM myops_memberships m\n  WHERE ((m.organization_id = rental_leases.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'active'::text) AND (m.role = ANY (ARRAY['owner'::text, 'admin'::text, 'manager'::text]))))))",
+      "with_check": null
+    },
+    {
+      "tablename": "rental_leases",
+      "policyname": "rental_leases_update",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "UPDATE",
+      "qual": "(EXISTS ( SELECT 1\n   FROM myops_memberships m\n  WHERE ((m.organization_id = rental_leases.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'active'::text) AND (m.role = ANY (ARRAY['owner'::text, 'admin'::text, 'manager'::text])))))",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM myops_memberships m\n  WHERE ((m.organization_id = rental_leases.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'active'::text) AND (m.role = ANY (ARRAY['owner'::text, 'admin'::text, 'manager'::text])))))"
+    },
+    {
+      "tablename": "rental_payments",
+      "policyname": "rental_payments_insert",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(EXISTS ( SELECT 1\n   FROM myops_memberships m\n  WHERE ((m.organization_id = rental_payments.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'active'::text) AND (m.role = ANY (ARRAY['owner'::text, 'admin'::text, 'manager'::text])))))"
+    },
+    {
+      "tablename": "rental_payments",
+      "policyname": "rental_payments_select",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "((EXISTS ( SELECT 1\n   FROM myops_memberships m\n  WHERE ((m.organization_id = rental_payments.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'active'::text) AND (m.role = ANY (ARRAY['owner'::text, 'admin'::text, 'manager'::text]))))) OR (EXISTS ( SELECT 1\n   FROM rental_leases l\n  WHERE ((l.id = rental_payments.lease_id) AND (l.tenant_user_id = ( SELECT auth.uid() AS uid))))))",
+      "with_check": null
+    },
+    {
+      "tablename": "rental_payments",
+      "policyname": "rental_payments_update",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "UPDATE",
+      "qual": "(EXISTS ( SELECT 1\n   FROM myops_memberships m\n  WHERE ((m.organization_id = rental_payments.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'active'::text) AND (m.role = ANY (ARRAY['owner'::text, 'admin'::text, 'manager'::text])))))",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM myops_memberships m\n  WHERE ((m.organization_id = rental_payments.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'active'::text) AND (m.role = ANY (ARRAY['owner'::text, 'admin'::text, 'manager'::text])))))"
+    },
+    {
+      "tablename": "rental_properties",
+      "policyname": "rental_properties_owner_insert",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "((created_by = ( SELECT auth.uid() AS uid)) AND (EXISTS ( SELECT 1\n   FROM myops_memberships m\n  WHERE ((m.organization_id = rental_properties.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'active'::text) AND (m.role = ANY (ARRAY['owner'::text, 'admin'::text, 'manager'::text]))))))"
+    },
+    {
+      "tablename": "rental_properties",
+      "policyname": "rental_properties_owner_select",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "((EXISTS ( SELECT 1\n   FROM myops_memberships m\n  WHERE ((m.organization_id = rental_properties.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'active'::text) AND (m.role = ANY (ARRAY['owner'::text, 'admin'::text, 'manager'::text]))))) OR (EXISTS ( SELECT 1\n   FROM rental_leases l\n  WHERE ((l.property_id = rental_properties.id) AND (l.tenant_user_id = ( SELECT auth.uid() AS uid))))))",
+      "with_check": null
+    },
+    {
+      "tablename": "rental_properties",
+      "policyname": "rental_properties_owner_update",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "UPDATE",
+      "qual": "(EXISTS ( SELECT 1\n   FROM myops_memberships m\n  WHERE ((m.organization_id = rental_properties.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'active'::text) AND (m.role = ANY (ARRAY['owner'::text, 'admin'::text, 'manager'::text])))))",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM myops_memberships m\n  WHERE ((m.organization_id = rental_properties.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'active'::text) AND (m.role = ANY (ARRAY['owner'::text, 'admin'::text, 'manager'::text])))))"
+    },
+    {
+      "tablename": "rental_tickets",
+      "policyname": "rental_tickets_insert",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "((created_by = ( SELECT auth.uid() AS uid)) AND ((EXISTS ( SELECT 1\n   FROM myops_memberships m\n  WHERE ((m.organization_id = rental_tickets.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'active'::text) AND (m.role = ANY (ARRAY['owner'::text, 'admin'::text, 'manager'::text]))))) OR (EXISTS ( SELECT 1\n   FROM rental_leases l\n  WHERE ((l.id = rental_tickets.lease_id) AND (l.tenant_user_id = ( SELECT auth.uid() AS uid)))))))"
+    },
+    {
+      "tablename": "rental_tickets",
+      "policyname": "rental_tickets_select",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "((EXISTS ( SELECT 1\n   FROM myops_memberships m\n  WHERE ((m.organization_id = rental_tickets.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'active'::text) AND (m.role = ANY (ARRAY['owner'::text, 'admin'::text, 'manager'::text]))))) OR (EXISTS ( SELECT 1\n   FROM rental_leases l\n  WHERE ((l.id = rental_tickets.lease_id) AND (l.tenant_user_id = ( SELECT auth.uid() AS uid))))))",
+      "with_check": null
+    },
+    {
+      "tablename": "rental_tickets",
+      "policyname": "rental_tickets_update",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "UPDATE",
+      "qual": "(EXISTS ( SELECT 1\n   FROM myops_memberships m\n  WHERE ((m.organization_id = rental_tickets.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'active'::text) AND (m.role = ANY (ARRAY['owner'::text, 'admin'::text, 'manager'::text])))))",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM myops_memberships m\n  WHERE ((m.organization_id = rental_tickets.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'active'::text) AND (m.role = ANY (ARRAY['owner'::text, 'admin'::text, 'manager'::text])))))"
+    }
+  ],
+  "indexes": [
+    {
+      "tablename": "rental_documents",
+      "indexname": "rental_documents_pkey",
+      "indexdef": "CREATE UNIQUE INDEX rental_documents_pkey ON public.rental_documents USING btree (id)"
+    },
+    {
+      "tablename": "rental_documents",
+      "indexname": "rental_documents_storage_path_unique",
+      "indexdef": "CREATE UNIQUE INDEX rental_documents_storage_path_unique ON public.rental_documents USING btree (storage_path)"
+    },
+    {
+      "tablename": "rental_leases",
+      "indexname": "rental_leases_id_organization_id_key",
+      "indexdef": "CREATE UNIQUE INDEX rental_leases_id_organization_id_key ON public.rental_leases USING btree (id, organization_id)"
+    },
+    {
+      "tablename": "rental_leases",
+      "indexname": "rental_leases_org_idx",
+      "indexdef": "CREATE INDEX rental_leases_org_idx ON public.rental_leases USING btree (organization_id)"
+    },
+    {
+      "tablename": "rental_leases",
+      "indexname": "rental_leases_pkey",
+      "indexdef": "CREATE UNIQUE INDEX rental_leases_pkey ON public.rental_leases USING btree (id)"
+    },
+    {
+      "tablename": "rental_leases",
+      "indexname": "rental_leases_tenant_idx",
+      "indexdef": "CREATE INDEX rental_leases_tenant_idx ON public.rental_leases USING btree (tenant_user_id)"
+    },
+    {
+      "tablename": "rental_payments",
+      "indexname": "rental_payments_lease_idx",
+      "indexdef": "CREATE INDEX rental_payments_lease_idx ON public.rental_payments USING btree (lease_id)"
+    },
+    {
+      "tablename": "rental_payments",
+      "indexname": "rental_payments_org_due_idx",
+      "indexdef": "CREATE INDEX rental_payments_org_due_idx ON public.rental_payments USING btree (organization_id, due_date)"
+    },
+    {
+      "tablename": "rental_payments",
+      "indexname": "rental_payments_pkey",
+      "indexdef": "CREATE UNIQUE INDEX rental_payments_pkey ON public.rental_payments USING btree (id)"
+    },
+    {
+      "tablename": "rental_properties",
+      "indexname": "rental_properties_id_organization_id_key",
+      "indexdef": "CREATE UNIQUE INDEX rental_properties_id_organization_id_key ON public.rental_properties USING btree (id, organization_id)"
+    },
+    {
+      "tablename": "rental_properties",
+      "indexname": "rental_properties_org_idx",
+      "indexdef": "CREATE INDEX rental_properties_org_idx ON public.rental_properties USING btree (organization_id)"
+    },
+    {
+      "tablename": "rental_properties",
+      "indexname": "rental_properties_pkey",
+      "indexdef": "CREATE UNIQUE INDEX rental_properties_pkey ON public.rental_properties USING btree (id)"
+    },
+    {
+      "tablename": "rental_tickets",
+      "indexname": "rental_tickets_lease_idx",
+      "indexdef": "CREATE INDEX rental_tickets_lease_idx ON public.rental_tickets USING btree (lease_id)"
+    },
+    {
+      "tablename": "rental_tickets",
+      "indexname": "rental_tickets_org_status_idx",
+      "indexdef": "CREATE INDEX rental_tickets_org_status_idx ON public.rental_tickets USING btree (organization_id, status)"
+    },
+    {
+      "tablename": "rental_tickets",
+      "indexname": "rental_tickets_pkey",
+      "indexdef": "CREATE UNIQUE INDEX rental_tickets_pkey ON public.rental_tickets USING btree (id)"
+    }
+  ],
+  "tables": [
+    {
+      "relname": "rental_documents",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "rental_leases",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "rental_payments",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "rental_properties",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "rental_tickets",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    }
+  ],
+  "grants": [
+    {
+      "table_name": "rental_documents",
+      "grantee": "anon",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "rental_documents",
+      "grantee": "anon",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "rental_documents",
+      "grantee": "anon",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "rental_documents",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "rental_documents",
+      "grantee": "anon",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "rental_documents",
+      "grantee": "anon",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "rental_documents",
+      "grantee": "anon",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "rental_documents",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "rental_documents",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "rental_documents",
+      "grantee": "authenticated",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "rental_documents",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "rental_documents",
+      "grantee": "authenticated",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "rental_documents",
+      "grantee": "authenticated",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "rental_documents",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "rental_documents",
+      "grantee": "service_role",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "rental_documents",
+      "grantee": "service_role",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "rental_documents",
+      "grantee": "service_role",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "rental_documents",
+      "grantee": "service_role",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "rental_documents",
+      "grantee": "service_role",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "rental_documents",
+      "grantee": "service_role",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "rental_documents",
+      "grantee": "service_role",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "rental_leases",
+      "grantee": "anon",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "rental_leases",
+      "grantee": "anon",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "rental_leases",
+      "grantee": "anon",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "rental_leases",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "rental_leases",
+      "grantee": "anon",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "rental_leases",
+      "grantee": "anon",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "rental_leases",
+      "grantee": "anon",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "rental_leases",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "rental_leases",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "rental_leases",
+      "grantee": "authenticated",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "rental_leases",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "rental_leases",
+      "grantee": "authenticated",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "rental_leases",
+      "grantee": "authenticated",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "rental_leases",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "rental_leases",
+      "grantee": "service_role",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "rental_leases",
+      "grantee": "service_role",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "rental_leases",
+      "grantee": "service_role",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "rental_leases",
+      "grantee": "service_role",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "rental_leases",
+      "grantee": "service_role",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "rental_leases",
+      "grantee": "service_role",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "rental_leases",
+      "grantee": "service_role",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "rental_payments",
+      "grantee": "anon",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "rental_payments",
+      "grantee": "anon",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "rental_payments",
+      "grantee": "anon",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "rental_payments",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "rental_payments",
+      "grantee": "anon",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "rental_payments",
+      "grantee": "anon",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "rental_payments",
+      "grantee": "anon",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "rental_payments",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "rental_payments",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "rental_payments",
+      "grantee": "authenticated",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "rental_payments",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "rental_payments",
+      "grantee": "authenticated",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "rental_payments",
+      "grantee": "authenticated",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "rental_payments",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "rental_payments",
+      "grantee": "service_role",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "rental_payments",
+      "grantee": "service_role",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "rental_payments",
+      "grantee": "service_role",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "rental_payments",
+      "grantee": "service_role",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "rental_payments",
+      "grantee": "service_role",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "rental_payments",
+      "grantee": "service_role",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "rental_payments",
+      "grantee": "service_role",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "rental_properties",
+      "grantee": "anon",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "rental_properties",
+      "grantee": "anon",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "rental_properties",
+      "grantee": "anon",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "rental_properties",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "rental_properties",
+      "grantee": "anon",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "rental_properties",
+      "grantee": "anon",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "rental_properties",
+      "grantee": "anon",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "rental_properties",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "rental_properties",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "rental_properties",
+      "grantee": "authenticated",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "rental_properties",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "rental_properties",
+      "grantee": "authenticated",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "rental_properties",
+      "grantee": "authenticated",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "rental_properties",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "rental_properties",
+      "grantee": "service_role",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "rental_properties",
+      "grantee": "service_role",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "rental_properties",
+      "grantee": "service_role",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "rental_properties",
+      "grantee": "service_role",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "rental_properties",
+      "grantee": "service_role",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "rental_properties",
+      "grantee": "service_role",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "rental_properties",
+      "grantee": "service_role",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "rental_tickets",
+      "grantee": "anon",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "rental_tickets",
+      "grantee": "anon",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "rental_tickets",
+      "grantee": "anon",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "rental_tickets",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "rental_tickets",
+      "grantee": "anon",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "rental_tickets",
+      "grantee": "anon",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "rental_tickets",
+      "grantee": "anon",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "rental_tickets",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "rental_tickets",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "rental_tickets",
+      "grantee": "authenticated",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "rental_tickets",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "rental_tickets",
+      "grantee": "authenticated",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "rental_tickets",
+      "grantee": "authenticated",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "rental_tickets",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "rental_tickets",
+      "grantee": "service_role",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "rental_tickets",
+      "grantee": "service_role",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "rental_tickets",
+      "grantee": "service_role",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "rental_tickets",
+      "grantee": "service_role",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "rental_tickets",
+      "grantee": "service_role",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "rental_tickets",
+      "grantee": "service_role",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "rental_tickets",
+      "grantee": "service_role",
+      "privilege_type": "UPDATE"
+    }
+  ]
+}
