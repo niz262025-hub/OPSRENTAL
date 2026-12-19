@@ -27,6 +27,7 @@ const initialData = {
 const clone = (value) => JSON.parse(JSON.stringify(value));
 let data = {properties:[],tenancies:[],payments:[],tickets:[]};
 let rentalOrganizationId = null;
+let rentalOrganizationRole = null;
 let toastTimer;
 
 // Server records are authoritative. Never fall back to demo data or browser storage.
@@ -41,6 +42,7 @@ async function loadRemoteData() {
   if(!Array.isArray(orgs.organizations) || !orgs.organizations.length) throw new Error("No authorized MYOPS organization");
   const org = orgs.organizations.find(x=>["owner","admin","manager"].includes(x.role)) || orgs.organizations[0];
   rentalOrganizationId = org.organization_id;
+  rentalOrganizationRole = org.role;
   const resources = ["properties","leases","payments","tickets"];
   const results = await Promise.all(resources.map(resource=>rentalGet("/api/rental/data?resource="+resource+"&organization_id="+encodeURIComponent(rentalOrganizationId))));
   const [properties,leases,payments,tickets] = results.map(r=>r.items || []);
@@ -51,6 +53,7 @@ async function loadRemoteData() {
     tickets:tickets.map(t=>({id:t.id,title:t.title,propertyId:leases.find(l=>l.id===t.lease_id)?.property_id||"",tenancyId:t.lease_id,priority:"Normal",status:t.status==="in_progress"?"In progress":t.status==="resolved"||t.status==="closed"?"Resolved":"Open",description:t.description||"",createdAt:(t.created_at||"").slice(0,10)}))
   };
   render();
+  document.dispatchEvent(new Event('rental-data-ready'));
 }
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, (character) => ({
@@ -170,7 +173,7 @@ function renderProperties() {
   document.getElementById("properties-table").innerHTML = data.properties.map((property) => {
     const tenants = occupied.filter((tenancy) => tenancy.propertyId === property.id);
     const rent = tenants.reduce((sum, tenancy) => sum + Number(tenancy.rent), 0);
-    return `<tr><td><strong>${escapeHTML(property.name)}</strong></td><td>${escapeHTML(property.address)}, ${escapeHTML(property.city)}</td><td>${property.units}</td><td>${tenants.length} / ${property.units} occupied</td><td>${money(rent)} <small>per month</small></td></tr>`;
+    return `<tr><td><strong>${escapeHTML(property.name)}</strong></td><td>${escapeHTML(property.address)}, ${escapeHTML(property.city)}</td><td>${property.units}</td><td>${tenants.length} / ${property.units} occupied</td><td>${money(rent)} <small>per month</small></td><td>${["owner","admin"].includes(rentalOrganizationRole) ? `<button type="button" data-delete-property="${escapeHTML(property.id)}">Delete</button>` : ""}</td></tr>`;
   }).join("");
   setTableState("properties-table", "properties-empty", !data.properties.length);
 }
@@ -277,13 +280,27 @@ document.querySelectorAll("dialog").forEach((dialog) => dialog.addEventListener(
   if (event.target === dialog) dialog.close();
 }));
 
+const pendingRentalCreates = new Map();
+
 async function submitRental(resource,body,id) {
  if(!rentalOrganizationId) throw Error("Organization unavailable");
  const params=new URLSearchParams({resource,organization_id:rentalOrganizationId});
  if(id)params.set("id",id);
- const response=await fetch("/api/rental/write?"+params,{method:id?"PATCH":"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+ const payload=JSON.stringify(body);
+ const headers={"content-type":"application/json"};
+ const pendingKey=params.toString();
+ if(!id){
+  const pending=pendingRentalCreates.get(pendingKey);
+  const key=pending?.payload===payload ? pending.key : globalThis.crypto?.randomUUID?.();
+  if(key){
+   pendingRentalCreates.set(pendingKey,{payload,key});
+   headers["Idempotency-Key"]=key;
+  }
+ }
+ const response=await fetch("/api/rental/write?"+params,{method:id?"PATCH":"POST",credentials:"same-origin",headers,body:payload});
  const result=await response.json();
  if(!response.ok)throw Error(result.error||"Save failed");
+ if(!id && pendingRentalCreates.get(pendingKey)?.key===headers["Idempotency-Key"])pendingRentalCreates.delete(pendingKey);
  await loadRemoteData();
  return result.item;
 }
@@ -321,6 +338,19 @@ document.getElementById("ticket-form").addEventListener("submit",event=>handleRe
  const statusMap={"Open":"open","In progress":"in_progress","Resolved":"resolved"};
  return {lease_id,title:String(f.get("title")||"").trim(),description:String(f.get("description")||"").trim(),status:statusMap[f.get("status")]||"open"};
 },"ticket-dialog"));
+document.addEventListener("click",async event=>{
+ const button=event.target.closest("[data-delete-property]");
+ if(!button || !rentalOrganizationId || !["owner","admin"].includes(rentalOrganizationRole))return;
+ if(!window.confirm("Delete this property? This cannot be undone."))return;
+ button.disabled=true;
+ try {
+  const params=new URLSearchParams({resource:"properties",organization_id:rentalOrganizationId,id:button.dataset.deleteProperty});
+  const response=await fetch("/api/rental/write?"+params,{method:"DELETE",credentials:"same-origin"});
+  const result=await response.json();if(!response.ok)throw Error(result.error||"Unable to delete property.");
+  await loadRemoteData();notify("Property deleted.");
+ } catch(error) {notify(error.message||"Unable to delete property.");}
+ finally {button.disabled=false;}
+});
 document.addEventListener("click",async event=>{
  const button=event.target.closest("[data-mark-paid]");
  if(!button)return;
